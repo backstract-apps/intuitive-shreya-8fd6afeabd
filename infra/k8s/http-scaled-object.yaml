@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: intuitive-shreya-8fd6afeabd-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-b45a51-coll-7fad8fe5026748eba4c28daf55851d24/ # e.g. /infallible-naveen-... intuitive-shreya-8fd6afeabd/
+  scaleTargetRef:
+    name: intuitive-shreya-8fd6afeabd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: intuitive-shreya-8fd6afeabd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
